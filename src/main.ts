@@ -42,14 +42,35 @@ export default class ShortcutsExtendedPlugin extends Plugin {
 		return true; // handled -> suppress the default vertical selection
 	}
 
-	// Move the head of every selection to the start (column 0) or end of its
-	// own line, keeping each anchor fixed. Works with multiple cursors.
+	// Move the head of every selection to the start or end of its own line,
+	// keeping each anchor fixed. Works with multiple cursors.
+	//
+	// For "start", the head lands at the first character of the line's actual
+	// content, i.e. just after any list marker ("- ", "37. ", "- [ ] "), so the
+	// marker isn't included in the selection. Pressing again from the content
+	// start falls back to column 0, letting the marker be selected if wanted.
 	private selectToLineEdge(editor: Editor, edge: LineEdge): void {
 		const selections = editor.listSelections().map((sel) => {
 			const line = sel.head.line;
-			const ch = edge === "start" ? 0 : editor.getLine(line).length;
+			const text = editor.getLine(line);
+			let ch: number;
+			if (edge === "end") {
+				ch = text.length;
+			} else {
+				const contentStart = this.lineContentStart(text);
+				ch = sel.head.ch > contentStart ? contentStart : 0;
+			}
 			return { anchor: sel.anchor, head: { line, ch } };
 		});
 		editor.setSelections(selections);
+	}
+
+	// Column where the line's text begins, i.e. just past any leading
+	// indentation and list marker. Recognizes bullets ("- ", "* ", "+ "),
+	// numbered lists ("37. ", "1) ") and checklists ("- [ ] ", "- [x] ").
+	// Returns 0 when the line has no such marker.
+	private lineContentStart(text: string): number {
+		const marker = /^\s*(?:[-*+](?:\s+\[[ xX]\])?|\d+[.)])\s+/.exec(text);
+		return marker ? marker[0].length : 0;
 	}
 }
