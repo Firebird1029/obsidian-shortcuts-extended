@@ -1,0 +1,23 @@
+{
+	"name": "obsidian-shortcuts-extended",
+	"version": "1.0.0",
+	"description": "Obsidian plugin adding line-precise selection shortcuts (select to start/end of the current line).",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+	},
+	"keywords": [
+		"obsidian",
+		"plugin"
+	],
+	"author": "Brandon Yee",
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^22.15.17",
+		"esbuild": "0.25.5",
+		"obsidian": "latest",
+		"typescript": "^5.8.3"
+	}
+}
