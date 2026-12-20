@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-shortcuts-extended",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Obsidian plugin adding line-precise selection shortcuts (select to start/end of the current line).",
 	"main": "main.js",
 	"type": "module",

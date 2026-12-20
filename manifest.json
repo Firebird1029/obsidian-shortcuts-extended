@@ -1,9 +1,9 @@
 {
 	"id": "shortcuts-extended",
 	"name": "Shortcuts Extended",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.4.0",
-	"description": "Line-precise selection shortcuts: select from the cursor to the start or end of the current line (Option+Shift+Up / Option+Shift+Down).",
+	"description": "Line-precise shortcuts: select from the cursor to the start or end of the current line (Option+Shift+Up / Option+Shift+Down), and a list-aware Option+Up that stops at the start of a list item's text.",
 	"author": "Brandon Yee",
 	"isDesktopOnly": false
 }
